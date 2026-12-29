@@ -34,3 +34,7 @@ Forecast collections and decisions are stored locally in the browser, not in the
 - [Agent instructions](AGENTS.md) — conventions for future coding agents and maintainers.
 
 The current app is a descriptive research demo; it is not a statistical test of universal metric superiority. See the technical design for limitations.
+
+## Regression tests
+
+Run `node --test tests/core.test.cjs` for the dependency-free mathematical and data-contract tests. Install the test-only Playwright dependency and Chromium to run browser tests (see [Testing](docs/TESTING.md)). GitHub Actions runs both suites for pull requests and pushes to main.

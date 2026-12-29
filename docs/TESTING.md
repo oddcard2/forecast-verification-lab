@@ -1,6 +1,6 @@
 # Verification checklist
 
-This is a reproducible acceptance checklist, not an automated test report. At the initial documentation commit there is no checked-in automated runner. Record actual results and environment in each change/PR; do not claim unchecked items passed.
+This is a reproducible acceptance checklist, not an automated test report. The checked-in regression suite covers the core calculations and representative browser workflows; remaining checklist items require additional or manual verification. Record actual results and environment in each change/PR; do not claim unchecked items passed.
 
 ## Run locally
 
@@ -67,3 +67,20 @@ For a chosen metric whose preferences are defined on two pairs, create P1 with 1
 - Repository root contains index.html and .nojekyll. GitHub Pages source should be main / (root).
 - Verify the actual live URL responds and displays all modes; verify console and persistence on that origin. A successful commit alone is not evidence of live deployment.
 - After a new version, reload the site with an existing v1 collection and confirm compatibility; export/import backup before destructive or migration tests.
+
+## Automated regression suite
+
+Run from the repository root with Node.js 22 and Python 3.12 (other compatible versions may work):
+
+```sh
+node --test tests/core.test.cjs
+python -m pip install -r requirements-test.txt
+python -m playwright install chromium
+python -m unittest discover -s tests -p 'test_*.py' -v
+```
+
+On Linux, use `python -m playwright install --with-deps chromium` if system browser dependencies are missing. Optionally set `CHROMIUM_EXECUTABLE` to the path of a locally installed compatible Chromium. Browser tests launch an ephemeral local HTTP server and isolated browser contexts, so they do not touch your personal collection or require the production site. Node tests extract the actual shipped core script from index.html; they require no npm packages. Playwright is test-only, pinned in requirements-test.txt.
+
+The core suite covers all 5,456 confusion matrices at six climate probabilities, all feasible generation configurations, reference scores, metric identities and ranking, validation, merge conflicts and agreement aggregation. Browser coverage includes count synchronization, regeneration, blind voting and mapping, sampling priority, a mobile-width sequence check, optional metrics, reload persistence, JSON export/import, duplicate/delete and unreadable storage. The tests intentionally do not measure the statistical uniformity of random generation or perform full cross-browser/visual regression.
+
+GitHub Actions runs separate core and browser jobs on pull requests, pushes to main and manual dispatch. Check both jobs before merging changes. Production GitHub Pages deployment and Safari/mobile-device behavior are still separate verification tasks.
