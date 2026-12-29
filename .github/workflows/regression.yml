@@ -17,7 +17,8 @@ jobs:
           node-version: '22'
       - run: node --test tests/core.test.cjs
   browser:
-    runs-on: ubuntu-latest
+    # Playwright 1.57 supports Ubuntu 24.04, not the newer ubuntu-latest image.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
