@@ -25,3 +25,12 @@ Run `python -m http.server 8000` from the repository root and open http://localh
 ## Data
 
 Forecast collections and decisions are stored locally in the browser, not in the repository. Export JSON backups before clearing browser storage or switching devices or origins.
+
+## Documentation
+
+- [Initial specification](docs/SPECIFICATION.md) — approved baseline requirements and acceptance criteria.
+- [Technical design and data contract](docs/TECHNICAL_DESIGN.md) — formulas, ranking, JSON schema, blind evaluation and analytics.
+- [Verification checklist](docs/TESTING.md) — reference numerical fixtures, browser and deployment checks.
+- [Agent instructions](AGENTS.md) — conventions for future coding agents and maintainers.
+
+The current app is a descriptive research demo; it is not a statistical test of universal metric superiority. See the technical design for limitations.
