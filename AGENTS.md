@@ -34,7 +34,7 @@ Read [the initial specification](docs/SPECIFICATION.md), [technical design and d
 
 1. Read relevant code and docs, inspect branch status and keep unrelated changes intact.
 2. Implement the smallest coherent change and add/adjust tests or the checklist for affected behavior.
-3. Run relevant mathematical checks, UI/browser checks, and persistence/import-export checks from docs/TESTING.md. Clearly distinguish checks actually run from those not run.
+3. Run the automated core suite with `node --test tests/core.test.cjs` and relevant Chromium regression tests following docs/TESTING.md, plus any uncovered acceptance checks. Clearly distinguish checks actually run from those not run.
 4. Report changed files, behavior, tests, limitations and any semantic decisions. Prefer a focused PR for nontrivial changes; direct main commits only when requested or consistent with the owner's explicit workflow. Never force-push or change hosting configuration without authorization.
 
 Serve locally with `python -m http.server 8000` from the repository root. Open `http://localhost:8000/`. Production target: https://oddcard2.github.io/forecast-verification-lab/.
